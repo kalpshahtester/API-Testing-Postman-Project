@@ -1,0 +1,11 @@
+# Never commit local API credentials, tokens or Postman environments.
+.env
+.env.*
+!.env.example
+*.postman_environment.json
+*.postman_globals.json
+postman-local/
+*.secrets.json
+credentials.json
+node_modules/
+.DS_Store
