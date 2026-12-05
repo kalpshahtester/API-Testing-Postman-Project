@@ -2,9 +2,7 @@
   "info": {
     "_postman_id": "adcd99b0-09ae-48a8-b2c5-420a7df8a04d",
     "name": "Module-10-API-Testing",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "51878027",
-    "_collection_link": "https://go.postman.co/collection/51878027-adcd99b0-09ae-48a8-b2c5-420a7df8a04d?source=collection_link"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
@@ -75,7 +73,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fname\": \"Kalp\",\n  \"lname\": \"Shah\",\n  \"email\": \"{{test_user_email}}\",\n  \"phno\": \"1234567890\",\n  \"pass\": \"{{test_user_password}}\",\n  \"gender\": \"Male\"\n}",
+              "raw": "{\n  \"fname\": \"Test\",\n  \"lname\": \"User\",\n  \"email\": \"{{test_user_email}}\",\n  \"phno\": \"0000000000\",\n  \"pass\": \"{{test_user_password}}\",\n  \"gender\": \"Male\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
