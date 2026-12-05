@@ -114,7 +114,7 @@
               }
             ],
             "url": {
-              "raw": "https://restapilive.onrender.com/deletecat?did=65a79c65dae133a7d51ec6a4",
+              "raw": "https://restapilive.onrender.com/deletecat?did={{test_category_id}}",
               "protocol": "https",
               "host": [
                 "restapilive",
@@ -127,7 +127,7 @@
               "query": [
                 {
                   "key": "did",
-                  "value": "65a79c65dae133a7d51ec6a4",
+                  "value": "{{test_category_id}}",
                   "type": "text"
                 }
               ]
@@ -234,6 +234,11 @@
     },
     {
       "key": "admin_auth_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "test_category_id",
       "value": "",
       "type": "string"
     }
