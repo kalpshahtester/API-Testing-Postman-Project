@@ -1,0 +1,52 @@
+name: Validate sanitized Postman collection
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate JSON and prevent hard-coded authentication values
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+
+          path = Path("Postman-Collection/Module-10-API-Testing.postman_collection.json")
+          obj = json.loads(path.read_text(encoding="utf-8"))
+          assert obj.get("info", {}).get("schema", "").endswith("collection.json")
+          raw = path.read_text(encoding="utf-8")
+          # Keep real authentication material and signed tokens out of version control.
+          assert not re.search(r"eyJ[A-Za-z0-9_-]{12,}\\.eyJ[A-Za-z0-9_-]{12,}", raw), "JWT-like credential found"
+          expected = {
+              "admin_auth_token", "admin_email", "admin_password",
+              "test_user_email", "test_user_password", "test_category_id",
+          }
+          variables = {item["key"]: item.get("value") for item in obj.get("variable", [])}
+          assert expected <= variables.keys(), "Missing secure collection variables"
+          assert all(variables[key] == "" for key in expected), "Sensitive variable has a committed value"
+
+          def inspect(items):
+              for item in items:
+                  if "item" in item:
+                      inspect(item["item"])
+                      continue
+                  req = item.get("request", {})
+                  for header in req.get("header", []):
+                      if header.get("key", "").lower() == "admin-auth-token":
+                          assert header.get("value") == "{{admin_auth_token}}", "Hard-coded token in request header"
+                  if "/deletecat?" in req.get("url", {}).get("raw", ""):
+                      assert "{{test_category_id}}" in req["url"]["raw"], "Hard-coded delete target"
+          inspect(obj.get("item", []))
+          print("Postman collection structure and credential checks passed.")
+          PY
