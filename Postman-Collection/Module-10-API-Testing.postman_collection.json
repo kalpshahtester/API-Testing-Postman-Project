@@ -17,7 +17,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n \"email\":\"admin@gmail.com\",\r\n \"password\":\"admin\"\r\n}",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -46,7 +46,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"kalp@test.com\",\r\n    \"pass\": \"Test@123\"\r\n}",
+              "raw": "{\n  \"email\": \"{{test_user_email}}\",\n  \"pass\": \"{{test_user_password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -75,7 +75,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"fname\": \"Kalp\",\r\n  \"lname\": \"Shah\",\r\n  \"email\": \"kalp@test.com\",\r\n  \"phno\": \"1234567890\",\r\n  \"pass\": \"Test@123\",\r\n  \"gender\": \"Male\"\r\n}",
+              "raw": "{\n  \"fname\": \"Kalp\",\n  \"lname\": \"Shah\",\n  \"email\": \"{{test_user_email}}\",\n  \"phno\": \"1234567890\",\n  \"pass\": \"{{test_user_password}}\",\n  \"gender\": \"Male\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -109,7 +109,7 @@
             "header": [
               {
                 "key": "admin-auth-token",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2M2ZkYjRmZGNiN2MxNDVhOWNiZjZmZWYiLCJpYXQiOjE3NzI2MDgzNjN9.LPo2-M7HtUwP5TEBKQrjtH5pYxG7ltvDhcpxOGIFAoI",
+                "value": "{{admin_auth_token}}",
                 "type": "text"
               }
             ],
@@ -145,7 +145,7 @@
             "header": [
               {
                 "key": "admin-auth-token",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2M2ZkYjRmZGNiN2MxNDVhOWNiZjZmZWYiLCJpYXQiOjE3NzI2MDgzNjN9.LPo2-M7HtUwP5TEBKQrjtH5pYxG7ltvDhcpxOGIFAoI",
+                "value": "{{admin_auth_token}}",
                 "type": "text"
               }
             ],
@@ -180,13 +180,13 @@
             "header": [
               {
                 "key": "admin-auth-token",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2M2ZkYjRmZGNiN2MxNDVhOWNiZjZmZWYiLCJpYXQiOjE3NzI2MDgzNjN9.LPo2-M7HtUwP5TEBKQrjtH5pYxG7ltvDhcpxOGIFAoI",
+                "value": "{{admin_auth_token}}",
                 "type": "text"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n \"catname\": \"Mobile\"\r\n}",
+              "raw": "{\n  \"catname\": \"Mobile\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -209,6 +209,33 @@
           "response": []
         }
       ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "admin_email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "test_user_email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "test_user_password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_auth_token",
+      "value": "",
+      "type": "string"
     }
   ]
 }
